@@ -61,7 +61,9 @@ return {
           http = {
             ollama = function()
               return require("codecompanion.adapters").extend("ollama", {
-                url = vim.env.OLLAMA_HOST or "localhost",
+                env = {
+                  url = "http://" .. (vim.env.OLLAMA_HOST or "localhost") .. ":11434",
+                },
                 schema = {
                   model = {
                     default = "devstral-small-2",
