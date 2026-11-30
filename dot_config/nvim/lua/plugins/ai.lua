@@ -13,7 +13,7 @@ return {
           openai_fim_compatible = {
             api_key = "TERM",
             name = "Ollama",
-            end_point = "http://localhost:11434/v1/completions",
+            end_point = (vim.env.OLLAMA_HOST or "http://localhost") .. ":11434/v1/completions",
             model = "qwen2.5-coder:7b",
 
             optional = {
@@ -61,6 +61,7 @@ return {
           http = {
             ollama = function()
               return require("codecompanion.adapters").extend("ollama", {
+                url = (vim.env.OLLAMA_HOST or "http://localhost") .. ":11434/api/chat",
                 schema = {
                   model = {
                     default = "devstral-small-2",
