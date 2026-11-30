@@ -61,7 +61,7 @@ return {
           http = {
             ollama = function()
               return require("codecompanion.adapters").extend("ollama", {
-                url = (vim.env.OLLAMA_HOST or "http://localhost") .. ":11434/api/chat",
+                url = "http://" .. (vim.env.OLLAMA_HOST or "http://localhost") .. ":11434/api/chat",
                 schema = {
                   model = {
                     default = "devstral-small-2",
