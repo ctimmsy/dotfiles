@@ -1,0 +1,38 @@
+
+
+#!/usr/bin/env bash
+
+tmp_dir="/tmp/cliphist"
+rm -rf "$tmp_dir"
+mkdir -p "$tmp_dir"
+
+# Handle selected clipboard entry
+if [[ -n "$1" ]]; then
+    cliphist decode <<<"$1" | wl-copy
+    exit
+fi
+
+# Generate Rofi entries
+cliphist list -fields id,preview | while IFS=$'\t' read -r id preview; do
+    [[ -n "$id" ]] || continue
+
+    image_file="$tmp_dir/$id"
+
+    # Decode the clipboard entry
+    if ! cliphist decode "$id" > "$image_file" 2>/dev/null; then
+        printf '%s\t%s\n' "$id" "$preview"
+        continue
+    fi
+
+    # Detect actual image data rather than trusting MIME metadata
+    mime=$(file --brief --mime-type "$image_file" 2>/dev/null)
+
+    if [[ "$mime" == image/* ]]; then
+        printf '%s\t%s\0icon\x1f%s\n' \
+            "$id" "$preview" "$image_file"
+    else
+        rm -f "$image_file"
+        printf '%s\t%s\n' "$id" "$preview"
+    fi
+done
+

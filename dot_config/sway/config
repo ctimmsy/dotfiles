@@ -23,6 +23,8 @@ exec_always --no-startup-id pidof waybar || waybar
 exec --no-startup-id swayidle -w
 exec --no-startup-id sh -c 'swaymsg "workspace number 1"; zen-browser'
 exec --no-startup-id sh -c 'swaymsg "workspace number 2"; ghostty'
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
 
 # Gaps and borders
 default_border pixel 2
@@ -153,6 +155,20 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl -e4 -n2 set 5%-
 
 # Audio device switch
 bindsym $mod+a exec audio-switch
+
+# Select devcontainer
+bindsym $mod+d exec devsy-ssh
+
+# Clipboard manager with img support
+bindsym $mod+c exec rofi -modi clipboard:~/.config/cliphist/scripts/cliphist-rofi-img-new \
+                         -show clipboard \
+                         -show-icons \
+                         -eh 3 \
+                         -theme-str 'window { width: 70%; height: 80%; }' \
+                         -theme-str 'element { orientation: horizontal; children: [element-icon, element-text]; }' \
+                         -theme-str 'element-icon { size: 6ch; }' \
+                         -theme-str 'element-text { expand: true; vertical-align: 0.5; }' \
+                         -theme-str 'listview { fixed-height: false; }'
 
 # Screenshots
 bindsym $mod+Shift+p exec flameshot gui
